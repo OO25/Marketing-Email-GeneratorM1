@@ -1,10 +1,20 @@
-import { useState } from 'react';
+import { useState, ChangeEvent } from 'react';
 
-export default function ImageUpload({ onImagesChange }) {
-  const [images, setImages] = useState([]);
+interface ImageData {
+  file: File;
+  url: string;
+  name: string;
+}
 
-  const handleFileChange = (e) => {
-    const files = Array.from(e.target.files);
+interface ImageUploadProps {
+  onImagesChange: (images: ImageData[]) => void;
+}
+
+export default function ImageUpload({ onImagesChange }: ImageUploadProps) {
+  const [images, setImages] = useState<ImageData[]>([]);
+
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files ? Array.from(e.target.files) : [];
     const imageUrls = files.map(file => ({
       file,
       url: URL.createObjectURL(file),
@@ -16,7 +26,7 @@ export default function ImageUpload({ onImagesChange }) {
     onImagesChange(newImages);
   };
 
-  const removeImage = (index) => {
+  const removeImage = (index: number) => {
     const newImages = images.filter((_, i) => i !== index);
     setImages(newImages);
     onImagesChange(newImages);

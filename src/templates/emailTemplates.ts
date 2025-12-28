@@ -1,9 +1,25 @@
-export const templates = [
+export interface EmailData {
+  title: string;
+  description: string;
+  ctaText: string;
+  companyName: string;
+  discount: string;
+  images: Array<{ url: string; name: string; file: File }>;
+}
+
+export interface EmailTemplate {
+  id: string;
+  name: string;
+  description: string;
+  template: (data: EmailData) => string;
+}
+
+export const templates: EmailTemplate[] = [
   {
     id: 'product-launch',
     name: 'Product Launch',
     description: 'Announce a new product with images and description',
-    template: (data) => `
+    template: (data: EmailData) => `
       <!DOCTYPE html>
       <html>
       <head>
@@ -51,7 +67,7 @@ export const templates = [
     id: 'newsletter',
     name: 'Newsletter',
     description: 'Share updates and news with your audience',
-    template: (data) => `
+    template: (data: EmailData) => `
       <!DOCTYPE html>
       <html>
       <head>
@@ -91,7 +107,7 @@ export const templates = [
     id: 'promotional',
     name: 'Promotional Offer',
     description: 'Promote special deals and discounts',
-    template: (data) => `
+    template: (data: EmailData) => `
       <!DOCTYPE html>
       <html>
       <head>

@@ -1,4 +1,8 @@
-export default function EmailPreview({ htmlContent }) {
+interface EmailPreviewProps {
+  htmlContent: string;
+}
+
+export default function EmailPreview({ htmlContent }: EmailPreviewProps) {
   const copyToClipboard = () => {
     navigator.clipboard.writeText(htmlContent);
     alert('Email HTML copied to clipboard!');

@@ -4,11 +4,26 @@ import TextInput from './components/TextInput'
 import TemplateSelector from './components/TemplateSelector'
 import EmailPreview from './components/EmailPreview'
 import { generateEmail } from './utils/emailGenerator'
+import { EmailTemplate } from './templates/emailTemplates'
+
+interface FormData {
+  title: string;
+  description: string;
+  ctaText: string;
+  companyName: string;
+  discount: string;
+}
+
+interface ImageData {
+  file: File;
+  url: string;
+  name: string;
+}
 
 function App() {
-  const [selectedTemplate, setSelectedTemplate] = useState(null)
-  const [images, setImages] = useState([])
-  const [formData, setFormData] = useState({
+  const [selectedTemplate, setSelectedTemplate] = useState<EmailTemplate | null>(null)
+  const [images, setImages] = useState<ImageData[]>([])
+  const [formData, setFormData] = useState<FormData>({
     title: '',
     description: '',
     ctaText: '',
@@ -25,7 +40,7 @@ function App() {
     setGeneratedEmail(emailHTML)
   }, [selectedTemplate, images, formData])
 
-  const updateFormField = (field, value) => {
+  const updateFormField = (field: keyof FormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }))
   }
 
