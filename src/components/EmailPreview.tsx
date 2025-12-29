@@ -1,13 +1,19 @@
+/* type of object, name of interface. HTML content is TS error check */
 interface EmailPreviewProps {
   htmlContent: string;
 }
 
+/* Writes HtmlContent to clipboard using navigator.copytoClipboard*/
 export default function EmailPreview({ htmlContent }: EmailPreviewProps) {
   const copyToClipboard = () => {
     navigator.clipboard.writeText(htmlContent);
     alert('Email HTML copied to clipboard!');
   };
 
+  /* same thing lowkey but downloads it */
+  /* blob makes like, a dummy url.
+  then const a is set to the url, and a.click downloads the link
+  then its deleted. */
   const downloadHTML = () => {
     const blob = new Blob([htmlContent], { type: 'text/html' });
     const url = URL.createObjectURL(blob);

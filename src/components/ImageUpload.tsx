@@ -1,5 +1,7 @@
 import { useState, ChangeEvent } from 'react';
 
+/* this is an interface for the image data
+TypeScript needs data to be defined to reduce bugs */
 interface ImageData {
   file: File;
   url: string;
@@ -9,7 +11,11 @@ interface ImageData {
 interface ImageUploadProps {
   onImagesChange: (images: ImageData[]) => void;
 }
-
+/* creates an empty array for images, and grabs uploaded files from e.target.files
+then maps through files to create imageUrls with file, url, and name
+then sets newImages to the existing images + new imageUrls
+sets images to newImages and calls onImagesChange with newImages
+removes image by filtering out the index */
 export default function ImageUpload({ onImagesChange }: ImageUploadProps) {
   const [images, setImages] = useState<ImageData[]>([]);
 
